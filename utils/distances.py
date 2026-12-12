@@ -1,15 +1,14 @@
 def manhattan(a, b):
-    dx = b[0] - a[0]
-    dy = b[1] - a[1]
-    #return (dx +dy)
-    #return abs(dx + dy)
-    return abs(dx) + abs(dy)
+    return minkowski(a, b, 1)
 
 
 def euclidean(a, b):
+    return minkowski(a, b, 2)
+
+
+def minkowski(a, b, p):
     d_x = b[0] - a[0]
     d_y = b[1] - a[1]
 
-    #distance = d_x**2 + d_y**2
-    distance = (d_x**2 + d_y**2)**0.5
+    distance = (abs(d_x)**p + abs(d_y)**p)**(1/p)
     return distance
